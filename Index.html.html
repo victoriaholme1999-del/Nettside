@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hei Elvar 🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --pink0: #fff0f5;
+      --pink1: #ffd6e7;
+      --pink2: #ffb3d1;
+      --pink3: #ff80b3;
+      --rose:  #f9637a;
+      --text:  #5a2840;
+      --text2: #9e5070;
+      --white: #fffafc;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--pink0);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      font-size: 1.5rem;
+      color: var(--pink1);
+      word-spacing: 3rem;
+      line-height: 4rem;
+      letter-spacing: 2rem;
+      pointer-events: none;
+      z-index: 0;
+      white-space: normal;
+      overflow: hidden;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: var(--white);
+      border-radius: 28px;
+      max-width: 480px;
+      width: 100%;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 8px 40px rgba(224, 69, 122, 0.15), 0 2px 8px rgba(224,69,122,0.08);
+      text-align: center;
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; animation: fadeIn 0.4s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .top-emoji {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 0.75rem;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--text);
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--text2);
+      font-weight: 400;
+      line-height: 1.7;
+      margin-bottom: 1.75rem;
+    }
+
+    .pink-btn {
+      background: linear-gradient(135deg, var(--pink3), var(--rose));
+      color: white;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 36px;
+      font-size: 15px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(240,100,130,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-block;
+      margin-top: 0.5rem;
+    }
+    .pink-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(240,100,130,0.45); }
+    .pink-btn:active { transform: scale(0.97); }
+
+    .question {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+      line-height: 1.4;
+    }
+
+    .options { display: flex; flex-direction: column; gap: 10px; }
+
+    .option {
+      background: var(--pink0);
+      border: 1.5px solid var(--pink1);
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-size: 15px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+    }
+    .option:hover { background: var(--pink1); border-color: var(--pink3); transform: scale(1.02); }
+
+    .choice-btn {
+      background: var(--white);
+      border: 1.5px solid var(--pink2);
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
+      font-size: 15px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+      width: 100%;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .choice-btn:hover { background: var(--pink1); border-color: var(--pink3); transform: scale(1.02); }
+
+    .choice-num {
+      background: linear-gradient(135deg, var(--pink3), var(--rose));
+      color: white;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .result-box {
+      background: var(--pink0);
+      border: 1.5px solid var(--pink1);
+      border-radius: 18px;
+      padding: 1.5rem;
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.8;
+      text-align: left;
+      margin-top: 0.5rem;
+    }
+
+    .result-box strong { color: var(--rose); font-weight: 700; }
+
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 0.6rem 0;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .task-icon { font-size: 1.2rem; flex-shrink: 0; }
+
+    .back-btn {
+      margin-top: 1.25rem;
+      background: var(--pink1);
+      color: var(--text);
+      border: none;
+      border-radius: 14px;
+      padding: 10px 22px;
+      font-size: 13px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .back-btn:hover { background: var(--pink2); }
+  </style>
+</head>
+<body>
+<div class="card">
+
+  <!-- SCREEN 1: Hei Elvar -->
+  <div class="screen active" id="s1">
+    <span class="top-emoji">🌸</span>
+    <h1>Hei Elvar Bebisson!</h1>
+    <p class="subtitle">Jeg har laget noe spesielt til deg. Trykk videre for å se hva som venter! ♡</p>
+    <button class="pink-btn" onclick="show('s2')">Jeg er klar! →</button>
+  </div>
+
+  <!-- SCREEN 2: Hvem er Norges største bebi? -->
+  <div class="screen" id="s2">
+    <span class="top-emoji">🍼</span>
+    <p class="question">Hvem er Norges største bebi?</p>
+    <div class="options">
+      <button class="option" id="wrong1" onclick="wrongAnswer('wrong1')">Noen andre</button>
+      <button class="option" id="wrong2" onclick="wrongAnswer('wrong2')">Ingen vet</button>
+      <button class="option" id="correct1" onclick="correctAnswer()">Elvar Idarsson</button>
+    </div>
+    <p id="q2-feedback" style="margin-top:1rem; font-size:14px; font-weight:600; color:var(--text2); min-height:1.4rem;"></p>
+  </div>
+
+  <!-- SCREEN 3: Velg ditt nummer -->
+  <div class="screen" id="s3">
+    <span class="top-emoji">🎀</span>
+    <h1>Velg et nummer!</h1>
+    <p class="subtitle">Velg mellom 1, 2 eller 3 — det bestemmer hva du skal gjøre i dag 😇</p>
+    <button class="choice-btn" onclick="show('r1')">
+      <span class="choice-num">1</span>
+      <span>Alternativ 1</span>
+    </button>
+    <button class="choice-btn" onclick="show('r2')">
+      <span class="choice-num">2</span>
+      <span>Alternativ 2</span>
+    </button>
+    <button class="choice-btn" onclick="show('r3')">
+      <span class="choice-num">3</span>
+      <span>Alternativ 3</span>
+    </button>
+  </div>
+
+  <!-- RESULT 1 -->
+  <div class="screen" id="r1">
+    <span class="top-emoji">🛁</span>
+    <h1>Alternativ 1!</h1>
+    <div class="result-box">
+      <p style="margin-bottom:0.75rem;">I dag er oppdraget ditt:</p>
+      <div class="task-item"><span class="task-icon">🧼</span><span><strong>Vask badet</strong> — blank og fin!</span></div>
+      <div class="task-item"><span class="task-icon">🎬</span><span><strong>Lag kosekveld</strong> — mat, film og masse kos med meg ♡</span></div>
+    </div>
+    <button class="back-btn" onclick="show('s3')">← Velg på nytt</button>
+  </div>
+
+  <!-- RESULT 2 -->
+  <div class="screen" id="r2">
+    <span class="top-emoji">🛏️</span>
+    <h1>Alternativ 2!</h1>
+    <div class="result-box">
+      <p style="margin-bottom:0.75rem;">I dag er oppdraget ditt:</p>
+      <div class="task-item"><span class="task-icon">🌿</span><span><strong>Vask sengetøyet</strong> — frisk og ren seng!</span></div>
+      <div class="task-item"><span class="task-icon">🍳</span><span><strong>Lag middag</strong> — noe godt til oss i kveld ♡</span></div>
+    </div>
+    <button class="back-btn" onclick="show('s3')">← Velg på nytt</button>
+  </div>
+
+  <!-- RESULT 3 -->
+  <div class="screen" id="r3">
+    <span class="top-emoji">🧹</span>
+    <h1>Alternativ 3!</h1>
+    <div class="result-box">
+      <p style="margin-bottom:0.75rem;">I dag er oppdraget ditt:</p>
+      <div class="task-item"><span class="task-icon">🌀</span><span><strong>Støvsug hele leiligheten</strong> — hver eneste krok!</span></div>
+      <p style="margin-top:0.75rem; font-size:14px; color:var(--text2);">Godt valgt, bebi 😇 Jeg er stolt av deg ♡</p>
+    </div>
+    <button class="back-btn" onclick="show('s3')">← Velg på nytt</button>
+  </div>
+
+</div>
+
+<script>
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function wrongAnswer(btnId) {
+    const btn = document.getElementById(btnId);
+    const orig = { bg: btn.style.background, border: btn.style.borderColor, color: btn.style.color };
+    btn.style.background = '#ffe0e6';
+    btn.style.borderColor = '#f08090';
+    btn.style.color = '#8c2a38';
+    document.getElementById('q2-feedback').textContent = 'Hmm... tenk deg litt mer om! 😏';
+    setTimeout(() => {
+      btn.style.background = '';
+      btn.style.borderColor = '';
+      btn.style.color = '';
+      document.getElementById('q2-feedback').textContent = '';
+    }, 1200);
+  }
+
+  function correctAnswer() {
+    const btn = document.getElementById('correct1');
+    btn.style.background = '#fce4ee';
+    btn.style.borderColor = '#f9637a';
+    document.getElementById('q2-feedback').textContent = '✓ Riktig! Det visste du jo 😄';
+    setTimeout(() => show('s3'), 1300);
+  }
+</script>
+</body>
+</html>
